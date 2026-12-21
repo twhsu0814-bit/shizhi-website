@@ -1,13 +1,15 @@
 (function(){
 "use strict";
 var ART={"住宅新成屋": "<svg viewBox=\"0 0 300 300\" fill=\"none\" stroke=\"#1a1816\" stroke-width=\"1.2\" aria-hidden=\"true\"><path d=\"M20 240 H280\"/><path d=\"M40 240 V200 Q40 186 54 186 H200 Q214 186 214 200 V240 M40 212 H214 M52 186 V160 Q52 150 62 150 H192 Q202 150 202 160 V186\"/><path d=\"M240 240 V120 M225 120 H255 L248 92 H232 Z\"/><path d=\"M70 120 H190 V60 H70 Z M130 60 V120\" stroke=\"#b9ad9a\"/></svg>", "老屋翻新": "<svg viewBox=\"0 0 300 300\" fill=\"none\" stroke=\"#1a1816\" stroke-width=\"1.2\" aria-hidden=\"true\"><path d=\"M20 250 H280\"/><path d=\"M90 250 V120 A60 60 0 0 1 210 120 V250\"/><path d=\"M104 250 V124 A46 46 0 0 1 196 124 V250\" stroke=\"#b9ad9a\"/><path d=\"M130 250 V222 H170 V250 M126 222 H174\"/><path d=\"M40 250 V60 M260 250 V60 M40 60 H260\" stroke=\"#b9ad9a\"/></svg>", "商業空間": "<svg viewBox=\"0 0 300 300\" fill=\"none\" stroke=\"#1a1816\" stroke-width=\"1.2\" aria-hidden=\"true\"><path d=\"M20 250 H280\"/><path d=\"M50 250 V170 H250 V250 M50 186 H250\"/><path d=\"M90 30 V100 M150 30 V100 M210 30 V100\"/><path d=\"M76 100 Q90 82 104 100 Z M136 100 Q150 82 164 100 Z M196 100 Q210 82 224 100 Z\"/><path d=\"M80 170 V154 H100 V170 M190 170 V148 Q190 140 198 140 H206 Q214 140 214 148 V170\" stroke=\"#b9ad9a\"/></svg>", "局部改造": "<svg viewBox=\"0 0 300 300\" fill=\"none\" stroke=\"#1a1816\" stroke-width=\"1.2\" aria-hidden=\"true\"><path d=\"M20 250 H280\"/><path d=\"M40 40 H260\"/><path d=\"M60 40 C54 120 70 180 56 250 M80 40 C74 130 92 190 78 250 M100 40 C96 120 108 200 100 250\"/><path d=\"M240 40 C246 120 230 180 244 250 M220 40 C226 130 208 190 222 250 M200 40 C204 120 192 200 200 250\"/><path d=\"M120 60 H180 V200 H120 Z M150 60 V200 M120 130 H180\" stroke=\"#b9ad9a\"/></svg>"};
+function im(u,w){if(!u)return u; if(u.charAt(0)!=="/"||/\.svg$/i.test(u))return u; return "/.netlify/images?url="+encodeURIComponent(u)+"&w="+w+"&q=78";}
+function clean(s){s=String(s==null?"":s).trim(); return /^\[.*\]$/.test(s)?"":s;}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function pic(p){
-  if(p.cover){return '<img src="'+esc(p.cover)+'" alt="'+esc(p.title)+'" loading="lazy">';}
+  if(p.cover){return '<img src="'+esc(im(p.cover,1400))+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async">';}
   return ART[p.category]||ART["住宅新成屋"];
 }
 function meta(p){
-  return [p.category,p.location,p.size?(p.size+" 坪"):""].filter(Boolean).map(esc).join("・");
+  return [p.category,clean(p.location),clean(p.size)?(clean(p.size)+" 坪"):""].filter(Boolean).map(esc).join("・");
 }
 var list=[];
 function card(p,i){
@@ -21,8 +23,8 @@ function renderHome(box,projects){
   var f=list[fi], rest=list.map(function(p,i){return i;}).filter(function(i){return i!==fi;}).slice(0,2);
   var h='<article class="feat" data-i="'+fi+'"><div class="pic">'+pic(f)+'</div><div class="ftxt">'+
     (f.status?'<span class="tag">'+esc(f.status)+'</span>':'')+'<span class="cap">Featured Project</span><h3>'+esc(f.title)+'</h3>'+
-    '<dl>'+(f.location?'<dt>地區</dt><dd>'+esc(f.location)+'</dd>':'')+(f.size?'<dt>坪數</dt><dd>'+esc(f.size)+' 坪</dd>':'')+(f.category?'<dt>類型</dt><dd>'+esc(f.category)+'</dd>':'')+'</dl>'+
-    (f.summary?'<p>'+esc(f.summary)+'</p>':'')+'<button type="button" class="more-btn" data-i="'+fi+'">查看作品 →</button></div></article>';
+    '<dl>'+(clean(f.location)?'<dt>地區</dt><dd>'+esc(f.location)+'</dd>':'')+(clean(f.size)?'<dt>坪數</dt><dd>'+esc(f.size)+' 坪</dd>':'')+(f.category?'<dt>類型</dt><dd>'+esc(f.category)+'</dd>':'')+'</dl>'+
+    (f.summary?'<p style="white-space:pre-line">'+esc(f.summary)+'</p>':'')+'<button type="button" class="more-btn" data-i="'+fi+'">查看作品 →</button></div></article>';
   if(rest.length){h+='<div class="duo">'+rest.map(function(i){return card(list[i],i);}).join('')+'</div>';}
   box.innerHTML=h;
   var all=document.getElementById("allBtn"), note=document.getElementById("moreNote");
@@ -51,10 +53,10 @@ function openP(i){
   document.getElementById("pdTag").textContent=p.status||"";
   document.getElementById("pdTag").hidden=!p.status;
   document.getElementById("pdTitle").textContent=p.title;
-  document.getElementById("pdMeta").textContent=[p.category,p.location,p.size?(p.size+" 坪"):""].filter(Boolean).join("・");
+  document.getElementById("pdMeta").textContent=[p.category,clean(p.location),clean(p.size)?(clean(p.size)+" 坪"):""].filter(Boolean).join("・");
   document.getElementById("pdDesc").textContent=p.description||p.summary||"";
-  var imgs=[]; if(p.cover)imgs.push(p.cover); (p.gallery||[]).forEach(function(g){var u=typeof g==="string"?g:(g&&g.image); if(u)imgs.push(u);});
-  document.getElementById("pdGal").innerHTML=imgs.map(function(u){return '<img src="'+esc(u)+'" alt="'+esc(p.title)+'" loading="lazy">';}).join("");
+  var imgs=[]; if(p.cover)imgs.push(p.cover); (p.gallery||[]).forEach(function(g){var u=typeof g==="string"?g:(g&&g.image); if(u&&imgs.indexOf(u)<0)imgs.push(u);});
+  document.getElementById("pdGal").innerHTML=imgs.map(function(u){return '<a href="'+esc(im(u,2400))+'" target="_blank" rel="noopener"><img src="'+esc(im(u,1200))+'" alt="'+esc(p.title)+'" loading="lazy" decoding="async"></a>';}).join("");
   if(d.showModal)d.showModal(); else d.setAttribute("open","");
 }
 document.addEventListener("click",function(e){
