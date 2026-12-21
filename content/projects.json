@@ -14,17 +14,32 @@
       "category": "老屋翻新"
     },
     {
-      "size": "25",
-      "summary": "",
+      "size": "20",
+      "summary": "中山區-酒吧｜商業空間\n\n「從吧台出發，一杯酒，說出真心話。」",
       "featured": false,
       "published": true,
-      "gallery": [],
-      "status": "施工中",
+      "gallery": [
+        "/images/uploads/dsc_1152.jpg",
+        "/images/uploads/dsc_1158.jpg",
+        "/images/uploads/dsc_1179.jpg",
+        "/images/uploads/dsc_1187.jpg",
+        "/images/uploads/dsc_1187.jpg",
+        "/images/uploads/dsc_1190.jpg",
+        "/images/uploads/dsc_1197.jpg",
+        "/images/uploads/dsc_1200.jpg",
+        "/images/uploads/dsc_1206.jpg",
+        "/images/uploads/dsc_1211.jpg",
+        "/images/uploads/dsc_1218.jpg",
+        "/images/uploads/dsc_1229.jpg",
+        "/images/uploads/dsc_1231.jpg",
+        "/images/uploads/dsc_1236.jpg"
+      ],
+      "status": "已完工",
       "location": "[地區]",
-      "cover": "",
-      "title": "[範例] 住宅新成屋",
-      "description": "",
-      "category": "住宅新成屋"
+      "cover": "/images/uploads/dsc_1170.jpg",
+      "title": "中山區酒吧",
+      "description": "中山區-酒吧｜商業空間\n\n以人為本，從吧台出發，\n空間向外延伸，讓距離自然靠近。\n一杯酒，一段對話，\n在微醺的光影裡，說出真心話。",
+      "category": "商業空間"
     },
     {
       "size": "32",
