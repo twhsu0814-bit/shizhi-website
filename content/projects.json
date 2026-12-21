@@ -53,33 +53,6 @@
       "category": "商業空間"
     },
     {
-      "size": "20",
-      "summary": "中山區-酒吧｜商業空間\n\n「從吧台出發，一杯酒，說出真心話。」",
-      "featured": false,
-      "published": true,
-      "gallery": [
-        "/images/uploads/dsc_1152.jpg",
-        "/images/uploads/dsc_1158.jpg",
-        "/images/uploads/dsc_1179.jpg",
-        "/images/uploads/dsc_1187.jpg",
-        "/images/uploads/dsc_1190.jpg",
-        "/images/uploads/dsc_1197.jpg",
-        "/images/uploads/dsc_1200.jpg",
-        "/images/uploads/dsc_1206.jpg",
-        "/images/uploads/dsc_1211.jpg",
-        "/images/uploads/dsc_1218.jpg",
-        "/images/uploads/dsc_1229.jpg",
-        "/images/uploads/dsc_1231.jpg",
-        "/images/uploads/dsc_1236.jpg"
-      ],
-      "status": "已完工",
-      "location": "台北市中山區",
-      "cover": "/images/uploads/dsc_1170.jpg",
-      "title": "中山區-酒吧",
-      "description": "中山區-酒吧｜商業空間\n\n以人為本，從吧台出發，\n空間向外延伸，讓距離自然靠近。\n一杯酒，一段對話，\n在微醺的光影裡，說出真心話。",
-      "category": "商業空間"
-    },
-    {
       "size": "32",
       "summary": "內湖區-H宅｜老屋翻新\n\n四十年老屋，以神明桌為起點，留住磨石子地的記憶。",
       "featured": false,
@@ -117,6 +90,33 @@
       "title": "內湖區-H宅",
       "description": "內湖區-H宅｜老屋翻新\n\n四十年的老屋，以神明桌為起點，\n承襲傳統木作的深色與溫潤。\n保留爺爺奶奶留下的磨石子地，\n讓記憶留在腳下，\n新舊交疊，延續家的溫度。",
       "category": "老屋翻新"
+    },
+    {
+      "size": "20",
+      "summary": "中山區-酒吧｜商業空間\n\n「從吧台出發，一杯酒，說出真心話。」",
+      "featured": false,
+      "published": true,
+      "gallery": [
+        "/images/uploads/dsc_1152.jpg",
+        "/images/uploads/dsc_1158.jpg",
+        "/images/uploads/dsc_1179.jpg",
+        "/images/uploads/dsc_1187.jpg",
+        "/images/uploads/dsc_1190.jpg",
+        "/images/uploads/dsc_1197.jpg",
+        "/images/uploads/dsc_1200.jpg",
+        "/images/uploads/dsc_1206.jpg",
+        "/images/uploads/dsc_1211.jpg",
+        "/images/uploads/dsc_1218.jpg",
+        "/images/uploads/dsc_1229.jpg",
+        "/images/uploads/dsc_1231.jpg",
+        "/images/uploads/dsc_1236.jpg"
+      ],
+      "status": "已完工",
+      "location": "台北市中山區",
+      "cover": "/images/uploads/dsc_1170.jpg",
+      "title": "中山區-酒吧",
+      "description": "中山區-酒吧｜商業空間\n\n以人為本，從吧台出發，\n空間向外延伸，讓距離自然靠近。\n一杯酒，一段對話，\n在微醺的光影裡，說出真心話。",
+      "category": "商業空間"
     }
   ]
 }
