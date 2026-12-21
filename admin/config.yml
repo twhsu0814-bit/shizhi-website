@@ -1,0 +1,65 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: "後台更新 {{slug}}"
+
+locale: zh_Hant
+media_folder: images/uploads
+public_folder: /images/uploads
+site_url: /
+display_url: /
+
+collections:
+  - name: content
+    label: 網站內容
+    editor:
+      preview: false
+    files:
+      - name: projects
+        label: 作品集
+        file: content/projects.json
+        fields:
+          - name: projects
+            label: 作品（拖曳可調整順序）
+            label_singular: 作品
+            widget: list
+            summary: "{{fields.title}}｜{{fields.status}}"
+            fields:
+              - { name: title, label: 案名, widget: string }
+              - name: category
+                label: 類型
+                widget: select
+                options: [住宅新成屋, 老屋翻新, 商業空間, 局部改造]
+              - name: status
+                label: 狀態
+                widget: select
+                options: [已完工, 施工中, 設計提案, 團隊過往參與作品]
+              - { name: location, label: 地區, widget: string, required: false, hint: "例：台北市內湖區" }
+              - { name: size, label: 坪數, widget: string, required: false, hint: "只填數字，例：30" }
+              - { name: featured, label: 設為主打作品（放最大）, widget: boolean, default: false, required: false, hint: "只要開一個；都沒開時，排第一個的會當主打" }
+              - { name: published, label: 顯示在網站上, widget: boolean, default: true, required: false }
+              - { name: cover, label: 封面照片, widget: image, required: false, hint: "建議橫式、寬 2000 像素以內" }
+              - name: gallery
+                label: 更多照片
+                widget: list
+                required: false
+                field: { name: image, label: 照片, widget: image }
+              - { name: summary, label: 一句話簡介（主打作品會顯示）, widget: text, required: false }
+              - { name: description, label: 完整介紹（點開作品時顯示）, widget: text, required: false }
+
+      - name: site
+        label: 聯絡資料與基本設定
+        file: content/site.json
+        fields:
+          - { name: city, label: Logo 左邊的城市名, widget: string, required: false }
+          - { name: hours, label: 服務時間, widget: string, required: false }
+          - { name: phone, label: 電話, widget: string, required: false }
+          - { name: line, label: LINE ID, widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: area, label: 服務區域, widget: string, required: false }
+          - { name: address, label: 地址, widget: string, required: false }
+          - { name: reply_days, label: 幾個工作天內回覆, widget: string, required: false }
+          - { name: instagram, label: Instagram 網址（留空就不顯示）, widget: string, required: false }
+          - { name: facebook, label: Facebook 網址（留空就不顯示）, widget: string, required: false }
+          - { name: line_url, label: LINE 加好友網址（留空就不顯示）, widget: string, required: false }

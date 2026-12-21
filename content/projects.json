@@ -1,0 +1,43 @@
+{
+  "projects": [
+    {
+      "title": "[範例] 老屋翻新案",
+      "category": "老屋翻新",
+      "status": "已完工",
+      "location": "[地區]",
+      "size": "30",
+      "featured": true,
+      "published": true,
+      "cover": "",
+      "gallery": [],
+      "summary": "這是範例作品。請在後台修改或刪除，換上你們真正的案子。",
+      "description": "這裡可以寫比較完整的案子介紹：屋主的需求、遇到的難題，以及我們怎麼依序解決。"
+    },
+    {
+      "title": "[範例] 住宅新成屋",
+      "category": "住宅新成屋",
+      "status": "施工中",
+      "location": "[地區]",
+      "size": "25",
+      "featured": false,
+      "published": true,
+      "cover": "",
+      "gallery": [],
+      "summary": "",
+      "description": ""
+    },
+    {
+      "title": "[範例] 商業空間",
+      "category": "商業空間",
+      "status": "設計提案",
+      "location": "[地區]",
+      "size": "18",
+      "featured": false,
+      "published": true,
+      "cover": "",
+      "gallery": [],
+      "summary": "",
+      "description": ""
+    }
+  ]
+}
